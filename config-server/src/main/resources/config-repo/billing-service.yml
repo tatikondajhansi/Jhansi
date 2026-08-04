@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:healthcare_billing}
+    username: ${DB_USERNAME:healthcare}
+    password: ${DB_PASSWORD:healthcare123}
+
+server:
+  port: 8085
+
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID:your-razorpay-key-id}
+  key-secret: ${RAZORPAY_KEY_SECRET:your-razorpay-key-secret}

@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:healthcare_doctor}
+    username: ${DB_USERNAME:healthcare}
+    password: ${DB_PASSWORD:healthcare123}
+  data:
+    redis:
+      database: 2
+
+server:
+  port: 8083
+
+google:
+  maps:
+    api-key: ${GOOGLE_MAPS_API_KEY:your-google-maps-api-key}

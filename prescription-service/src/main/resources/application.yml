@@ -1,0 +1,30 @@
+server:
+  port: 8087
+spring:
+  application:
+    name: prescription-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:healthcare_prescription}
+    username: ${DB_USERNAME:healthcare}
+    password: ${DB_PASSWORD:healthcare123}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+aws:
+  s3:
+    bucket: ${AWS_S3_BUCKET:healthcare-prescriptions}
+    region: ${AWS_REGION:us-east-1}
+openai:
+  api-key: ${OPENAI_API_KEY:demo}
+  enabled: ${OPENAI_ENABLED:false}

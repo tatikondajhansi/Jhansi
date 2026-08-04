@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:healthcare_appointment}
+    username: ${DB_USERNAME:healthcare}
+    password: ${DB_PASSWORD:healthcare123}
+  data:
+    redis:
+      database: 3
+
+server:
+  port: 8084

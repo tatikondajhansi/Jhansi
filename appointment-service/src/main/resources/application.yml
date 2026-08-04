@@ -1,0 +1,26 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: appointment-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:healthcare_appointment}
+    username: ${DB_USERNAME:healthcare}
+    password: ${DB_PASSWORD:healthcare123}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  flyway:
+    enabled: true
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+resilience4j:
+  circuitbreaker:
+    instances:
+      doctorService:
+        sliding-window-size: 5
+        failure-rate-threshold: 50

@@ -1,0 +1,11 @@
+spring:
+  data:
+    redis:
+      database: 4
+
+server:
+  port: 8089
+
+google:
+  maps:
+    api-key: ${GOOGLE_MAPS_API_KEY:your-google-maps-api-key}

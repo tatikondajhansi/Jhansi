@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:healthcare_prescription}
+    username: ${DB_USERNAME:healthcare}
+    password: ${DB_PASSWORD:healthcare123}
+
+server:
+  port: 8087
+
+aws:
+  s3:
+    bucket: ${AWS_S3_BUCKET:healthcare-prescriptions}
+    region: ${AWS_REGION:us-east-1}
+    access-key: ${AWS_ACCESS_KEY:your-access-key}
+    secret-key: ${AWS_SECRET_KEY:your-secret-key}
+
+openai:
+  api-key: ${OPENAI_API_KEY:your-openai-api-key}
+  enabled: ${OPENAI_ENABLED:false}
